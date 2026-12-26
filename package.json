@@ -1,0 +1,37 @@
+{
+  "name": "penalti-oyunu",
+  "version": "1.0.0",
+  "description": "Penaltı Oyunu v1.0.0 — Ultra 3D Online Futbol & Penaltı Simülasyonu (Web + Capacitor Android)",
+  "type": "module",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test": "node --test tests/goal.test.js tests/physics.test.js tests/server.test.js tests/multiplayer.test.js",
+    "test:physics": "node --test tests/goal.test.js tests/physics.test.js",
+    "test:online": "node --test tests/server.test.js tests/multiplayer.test.js",
+    "build": "node -e \"console.log('Static client ready in ./client — no bundler required. For Android run: npm run android:sync')\"",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "generate:assets": "python3 scripts/model-generation/generate_textures.py && python3 scripts/model-generation/generate_models.py && python3 scripts/model-generation/generate_audio.py && python3 scripts/model-generation/generate_icons.py"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "three": "^0.170.0",
+    "cannon-es": "^0.20.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "socket.io-client": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "license": "MIT"
+}
